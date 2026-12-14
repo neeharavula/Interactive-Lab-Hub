@@ -18,11 +18,11 @@ Members: [Neeha Ravula](https://github.com/neeharavula/Interactive-Lab-Hub/tree/
 
 ## 1. Concept
 
-### The Idea
+### The Big Idea
 > An interactive DJ turntable that lets anyone jam out and mix music using FX buttons and a vinyl disc with copper-tape pads.
 
 ### Inspiration
-_TODO: What inspired this, and why?_
+We all share a love for music, and one of us owns a Pioneer DJ set. This got us thinking: why not try to build one ourselves and put our own creative spin on it? We wanted to capture the hands-on experience of DJing while making it approachable for anyone, regardless of their musical background. Additionally, in a previous lab, we built a device that used copper tape for capacitive touch sensing, and we wanted to explore how we could reuse that technology to make the experience of mixing music more tactile, intuitive, and engaging. Having a spinnable and interactive disc immediately came to mind to make this vision a reality. Combining the classic look of a vinyl turntable with modern digital effects gave us an opportunity to explore creative ways of interacting with music while bringing together everything we learned throughout the course.
 
 ### User Experience
 1. **Start:** The user presses the green **Play** button and a song from the playlist starts. The PiTFT shows the waveform and track info, and the OLED shows the BPM.
@@ -75,12 +75,44 @@ _TODO: What inspired this, and why?_
 ## 3. Design
 
 ### Sketches
-<!-- ![storyboard](images/storyboard.jpg) -->
-TODO: _Add rough sketch image + short description_
+
+**1. Initial concept**
+
+We started with a single enclosure, with the displays and playback controls on the left and the record on the right. We planned to use a copper-tape ring around the record and a touch pad in the center.
+
+![Initial turntable layout with a copper-tape ring and center pad](images/initial_sketch.jpg)
+
+**2. User interactions**
+
+We wanted users to drag a finger along the ring to scratch and hold the center pad to freeze playback. They could also slide the fader to change the tempo and press the FX buttons to trigger sounds.
+
+![Hand gestures for scratching, freezing playback, adjusting tempo, and triggering effects](images/interaction_sketch.jpg)
+
+**3. Revised design**
+
+We split the mixer and turntable into separate enclosures and added a speaker stand. We replaced the ring and center pad with eight copper pads wired in four pairs, one pair each for hold, scratch, beat roll, and rewind.
+
+![Revised layout with separate mixer and turntable enclosures, four pairs of copper pads, and a speaker stand](images/final_sketch.jpg)
 
 ### 3D Printing Designs
-<!-- ![prototype v1](images/prototype_v1.jpg) -->
-TODO: _Add screenshots of design files + short description of each_
+
+We designed and 3D printed nine parts to give Raspberry Jam the look of a classic turntable while making room for the electronics and controls.
+
+![Nine 3D-printed Raspberry Jam components numbered 01 through 09 in a 3 by 3 grid](images/models_overview.png)
+
+Each number matches the grid above. Click a filename to rotate and inspect the model on GitHub.
+
+| Model | No. | 3D preview | Description |
+| :--- | :---: | :--- | :--- |
+| Deck | 01 | [deck.stl](models/deck.stl) | Supports the platter and tonearm, with cutouts for the two FX buttons and tempo slider. |
+| Mixer case | 02 | [mixer_case.stl](models/mixer_case.stl) | Houses the Raspberry Pi and wiring, with vents and side openings for cables. |
+| Mixer lid | 03 | [mixer_lid.stl](models/mixer_lid.stl) | Holds both displays, the Play and Stop buttons, and the volume knob in place. |
+| Platter | 04 | [platter.stl](models/platter.stl) | Has vinyl-style grooves and eight recessed sections around the rim for the copper pads. |
+| Platter sensor | 05 | [platter_sensor.stl](models/platter_sensor.stl) | Keeps the same eight pad recesses and adds a circular opening in the center. |
+| Speaker stand | 06 | [speaker_stand.stl](models/speaker_stand.stl) | Cradles the USB speaker on a flat base to keep it from rolling. |
+| Tonearm | 07 | [tonearm.stl](models/tonearm.stl) | Recreates the look of a record player’s arm, with a small pivot hole near one end. |
+| Tonearm base | 08 | [tonearm_base.stl](models/tonearm_base.stl) | Mounts the tonearm to the deck with a raised peg that fits the pivot hole. |
+| Tonearm rest | 09 | [tonearm_rest.stl](models/tonearm_rest.stl) | Supports the arm in a small notch beside the platter. |
 
 ---
 
@@ -203,27 +235,37 @@ After that, [`./lets_jam.sh`](lets_jam.sh) starts the deck (see [Final Demo](#6-
 ## 5. Testing and Iteration
 
 ### Test Plan
-TODO: _What tasks are you testing, and what are you trying to learn?_
+
+We wanted to see how easily someone could pick up Raspberry Jam and what they would want to do with the disc once they got the music playing. We planned to have each participant start a song, adjust the volume and tempo, try the disc and FX buttons, and switch tracks. We also wanted to find out which controls needed an explanation and what features would make them want to keep playing.
 
 ### Testing
-| Participant | Date | Observations | Key Feedback |
-| :--- | :--- | :--- | :--- |
-| P1 | | | |
-| P2 | | | |
+
+| Participant | Date | Observations and Feedback |
+| :--- | :--- | :--- |
+| Ethan N. | Dec 3 | Ethan was excited about the idea, especially since he's into music and DJing. He felt the disc was a little plain and suggested adding two effects he uses when DJing, beat roll and rewind. |
+| Abishek C. | Dec 4 | Abishek liked how interactive the deck was and said that, as a music lover, he could see himself using it. He suggested adding more songs and improving ventilation around the Raspberry Pi since it seemed to be getting warm. |
 
 ### Changes Made
-TODO: _What did you revise in code, hardware, or design after testing, and why?_
 
 - **Dropped the copper-tape ring for four touch pads.** Our original design had a copper ring around the disc: dragging a finger around it would scratch or change the speed, and a pad in the center would stop the record. We replaced it with four pad pairs on the disc, each with its own effect (stop, scratch, beat roll, rewind). A ring can only really do one thing, moving the record, so it limited the deck to stopping and scratching. Separate pads let us add more DJ moves while keeping the disc just as hands-on. The scratch is now a built-in back-and-forth motion instead of following the finger.
+- **Expanded the playlist.** We added more songs, bringing the playlist to five tracks so users could try the same effects at different tempos.
+- **Added vents to the mixer case.** We updated the 3D model of the enclosure to give air more room to circulate around the Raspberry Pi.
 
 ---
 
 ## 6. Final Demo
+Here is the video of our final demo! Be sure that the video player is unmuted when playing the video.
+
 https://github.com/user-attachments/assets/42d2a225-2a47-4e6f-9a46-808104e0171c
+
+Here is how the setup looks!
 
 ![alt text](setup.jpeg)
 
-TODO: **Video of people using it:** _link_
+Here is a video of people using it during demo day!
+
+https://github.com/user-attachments/assets/36bdcba0-5d51-420a-8ebb-ccb93ea2eb57
+
 
 ### Running the deck
 SSH into the Pi (under the `Final Project` folder), then run [`lets_jam.sh`](lets_jam.sh) to start the experience. Press **Ctrl+C** to quit.
@@ -256,7 +298,15 @@ Displays the song that's playing and the one up next, with a spinning record ani
 
 ## 7. Reflections
 
-TODO: _What did you learn? What would you do differently? What do you wish you knew at the start?_
+One of the most rewarding parts of this project was seeing all the individual concepts we learned throughout the semester come together into a single, functional device. From capacitive touch sensing and I2C communication to real-time audio processing and 3D printing, Raspberry Jam gave us the opportunity to combine hardware, software, and physical design while working on something we were all genuinely excited about.
+
+One of our biggest takeaways was the importance of designing around the user experience. We initially envisioned a continuous copper-tape ring that would mimic scratching a real vinyl record. Through prototyping and user feedback, we realized that individual touch pads would give users more creative freedom while still preserving the hands-on experience we wanted. Eventually, watching people experiment with different combinations of effects during our demo was especially rewarding.
+
+We also learned how much planning goes into integrating hardware into a physical enclosure. Accounting for component dimensions, wiring, cable routing, ventilation, and accessibility made the fabrication process more involved than we initially anticipated. If we were to start over, we would prototype the physical components earlier and leave more time for multiple iterations of our 3D prints, as we underestimated how many times we would need to reprint to account for printer failures or misjudgements.
+
+Given more time, we would love to expand Raspberry Jam into a two-deck system with a crossfader, allowing users to mix two songs simultaneously and transition between them like a traditional DJ setup. We would also explore adding more customizable effects and integrating with the Spotify API so songs don't have to be manually uploaded.
+
+Overall, Raspberry Jam was a fun way to bring our shared love for music into the classroom and explore how physical interactions can make digital experiences more engaging.
 
 ---
 
@@ -264,7 +314,7 @@ TODO: _What did you learn? What would you do differently? What do you wish you k
 
 | Member | Contributions |
 | :--- | :--- |
-| Neeha Ravula | Built the **audio engine**, from loading to playing tracks; **hardware controls** including Qwiic connections and code for all controls (Play/Stop and FX buttons, NeoSlider, rotary encoder); **terminal UI and scripts** |
-| Gaurav Patel | Worked on **fabrication,** 3D-printing designs and printing; wiring the **touch pads** by adding the copper tape to the discs and making sure they work with the touch sensor and code; **user testing** with participants |
-| Nishant Ray | Set up **displays** for the PiTFT and OLED interfaces (waveform, track info, next song's key/BPM); **user testing** with participants; **written reflections** in the README |
+| Neeha Ravula | Built the audio engine, from loading to playing tracks; hardware controls including Qwiic connections and code for all controls (Play/Stop and FX buttons, NeoSlider, rotary encoder); terminal UI and scripts |
+| Gaurav Patel | Worked on fabrication, 3D-printing designs and printing; wiring the touch pads by adding the copper tape to the discs and making sure they work with the touch sensor and code; user testing with participants |
+| Nishant Ray | Created prototype sketches, set up displays for the PiTFT and OLED interfaces (waveform, track info, next song's key/BPM); Raspberry Pi enclosure setup; user testing with participants; written reflections in the README |
 | All of us | Ideation and initial design, plus visual and written documentation |
