@@ -2,6 +2,9 @@
 
 Members: [Neeha Ravula](https://github.com/neeharavula/Interactive-Lab-Hub/tree/Fall2026) (nr485), [Gaurav Patel](https://github.com/Gtpatel02/Interactive-Lab-Hub) (gp438), [Nishant Ray](https://github.com/Nishant-Ray/Interactive-Lab-Hub) (nr487)
 
+
+NOTE: We did not complete this lab. Only Part A is completed.
+
 ---
 
 ## Overview
